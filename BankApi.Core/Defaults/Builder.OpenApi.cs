@@ -29,7 +29,7 @@ public static partial class ApiBuilder
         app.MapScalarApiReference("/docs", options =>
         {
             options.WithOpenApiRoutePattern("/openapi/spec.json");
-            options.Theme = ScalarTheme.DeepSpace;
+            options.Theme = ScalarTheme.Kepler;
             options.ForceDarkMode();
             options.AddApiKeyAuthentication($"{ApiKeyDefaults.AuthenticationScheme}-Header", options =>
             {
