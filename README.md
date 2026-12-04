@@ -156,7 +156,7 @@ If not using the [Dev Container](.devcontainer/devcontainer.json), install:
   dotnet dev-certs https --clean && dotnet dev-certs https -ep ./.certs/AspNetDev.pfx -p '' --trust
   ```
 
-- (Optionally) regenerate the [Helm chart artifacts](https://aspire.dev/deployment/kubernetes/kubernetes/#publish-helm-chart-artifacts) via the Aspire CLI:
+- (Optionally) regenerate the [Helm chart artifacts](https://aspire.dev/deployment/kubernetes/clusters/#publish-helm-chart-artifacts) via the Aspire CLI:
 
   ```bash
   rm -r Infra.Generated/* && aspire --version && aspire publish -o Infra.Generated
