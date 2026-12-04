@@ -27,6 +27,8 @@ Explore the live [🌐 API with sidecars](https://ca.guanchen.nl/v1/docs) and [�
 
 ✅ [California Consumer Privacy Act (CCPA)](https://oag.ca.gov/privacy/ccpa) and [General Data Protection Regulation (GDPR)](https://europa.eu/youreurope/business/dealing-with-customers/data-protection/data-protection-gdpr/index_en.htm#:~:text=The%20GDPR%20sets%20out%20detailed,people%20living%20in%20the%20EU.) via [ASP.Net Core Compliance](https://andrewlock.net/redacting-sensitive-data-with-microsoft-extensions-compliance/)
 
+✅ [RFC 9964 - ML-DSA for JOSE and COSE](https://www.rfc-editor.org/rfc/rfc9964.html) for post-quantum **ML-DSA-65** (FIPS 204) signatures and `AKP` keys
+
 ✅ [RFC 7515 - JSON Web Signature (JWS)](https://datatracker.ietf.org/doc/html/rfc7515) for response signing, via `X-JWS-Signature` header
 
 ✅ [RFC 7517 - JSON Web Key Set (JWKs)](https://datatracker.ietf.org/doc/html/rfc7517#appendix-A.1) for validating JWS responses, via `/.well-known/jwks.json` endpoint

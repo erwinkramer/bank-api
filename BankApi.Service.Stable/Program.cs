@@ -30,8 +30,8 @@ builder.Services.AddValidation(); // https://learn.microsoft.com/en-us/aspnet/co
 
 var app = builder.Build();
 
-app.MapJwk(out var jwk); // register JWKS endpoint
-app.UseMiddleware<JwsResponseSigningMiddleware>(jwk);
+app.MapJwk(out var pqKey); // register JWKS endpoint (post-quantum signing key, RFC 9964)
+app.UseMiddleware<JwsResponseSigningMiddleware>(pqKey);
 app.UseMiddleware<ApiVersionHeaderMiddleware>();
 app.UseExceptionHandler();
 app.UsePathBase(new($"/v{GlobalConfiguration.ApiMajorVersion}")); // Useful when versioning routing happens in an API Management system

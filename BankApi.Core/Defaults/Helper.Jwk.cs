@@ -1,23 +1,35 @@
-using Jose;
 using System.Security.Cryptography;
+using Microsoft.IdentityModel.Tokens;
 
+/// <summary>Registers <c>/.well-known/jwks.json</c> exposing the ML-DSA-65 signing key (RFC 9964).</summary>
 public static class JwkHelper
 {
-    public static WebApplication MapJwk(this WebApplication app, out Jwk jwk)
-    {
-        var ecSigner = ECDsa.Create(ECCurve.NamedCurves.nistP521); // Typically, you'd load this from a secure location and not create a new one each time
+    public const string AlgName = "ML-DSA-65";
+    public const string KeyId = "bank-api-pqc-2026-1";
 
-        jwk = new Jwk(ecSigner, false)
+    /// <summary>Creates an ML-DSA-65 key pair (load from a secure source in production) and registers the JWKS endpoint.</summary>
+    public static WebApplication MapJwk(this WebApplication app, out MLDsa pqKey)
+    {
+        pqKey = MLDsa.GenerateKey(MLDsaAlgorithm.MLDsa65);
+
+        var keySet = new
         {
-            KeyId = "bank-api-2025-1"
+            keys = new[] { BuildJwk(pqKey) }
         };
 
-        var keySet = new JwkSet(jwk);
-
-        app.MapGet("/.well-known/jwks.json", () => TypedResults.Ok(keySet.ToDictionary()))
+        app.MapGet("/.well-known/jwks.json", () => TypedResults.Ok(keySet))
             .ExcludeFromDescription()
             .AllowAnonymous();
 
         return app;
     }
+
+    /// <summary>RFC 9964 JWK: <c>kty: "AKP"</c>, raw public key in <c>pub</c>.</summary>
+    public static object BuildJwk(MLDsa pqKey) => new
+    {
+        kty = "AKP",
+        alg = AlgName,
+        kid = KeyId,
+        pub = Base64UrlEncoder.Encode(pqKey.ExportMLDsaPublicKey())
+    };
 }
