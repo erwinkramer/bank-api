@@ -1,0 +1,14 @@
+---
+apiVersion: "v1"
+kind: "ConfigMap"
+metadata:
+  name: "bank-api-mcp-config"
+  labels:
+    app.kubernetes.io/name: "{{ .Chart.Name }}"
+    app.kubernetes.io/component: "bank-api-mcp"
+    app.kubernetes.io/instance: "{{ .Release.Name }}"
+data:
+  Enframe__ApiSpecSource: {{ tpl "https://bank-api-service:{{ .Values.parameters.bank_api.port_http }}/v1/openapi/spec.json" . | quote }}
+  Enframe__ApiBaseUrl: {{ tpl "https://bank-api-service:{{ .Values.parameters.bank_api.port_http }}/v1" . | quote }}
+  Enframe__Resource: {{ tpl "{{ .Values.config.bank_api_mcp.Enframe__Resource }}" . | quote }}
+  Enframe__ApiKey: {{ tpl "{{ .Values.config.bank_api_mcp.Enframe__ApiKey }}" . | quote }}

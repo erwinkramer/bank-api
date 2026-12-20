@@ -38,11 +38,23 @@ var apiBeta = builder.AddDotnetProject("bank-api-beta", "../BankApi.Service.Beta
     .WaitFor(s3Proxy)
     .WaitFor(dapr);
 
+// wraps the stable API's OpenAPI spec into a Model Context Protocol server
+var enframe = builder.AddContainer("bank-api-mcp", "ghcr.io/erwinkramer/enframe:latest")
+    .WithHttpEndpoint(port: 8080, targetPort: 8080)
+    .WithExternalHttpEndpoints()
+    .WithHttpHealthCheck("/mcp/healthz")
+    .WithEnvironment("Enframe__ApiSpecSource", $"{apiStable.GetEndpoint("https")}/v1/openapi/spec.json")
+    .WithEnvironment("Enframe__ApiBaseUrl", $"{apiStable.GetEndpoint("https")}/v1")
+    .WithEnvironment("Enframe__Resource", "http://localhost.guanchen.nl:8080/mcp")
+    .WithEnvironment("Enframe__ApiKey", "Lifetime Subscription")
+    .WaitFor(apiStable);
+
 k8s.AddGateway("bank-gateway")
     .WithGatewayClass("bank-gateway-class")
     .WithGatewayAnnotation("metallb.io/loadBalancerIPs", "192.168.0.30")
     .WithHostname("guanchen.nl").WithTls()
     .WithRoute("/v1", apiStable.GetEndpoint("http"))
-    .WithRoute("/v2", apiBeta.GetEndpoint("http"));
+    .WithRoute("/v2", apiBeta.GetEndpoint("http"))
+    .WithRoute("/mcp", enframe.GetEndpoint("http"));
 
 builder.Build().Run();

@@ -59,3 +59,8 @@ config:
     OTEL_EXPORTER_OTLP_ENDPOINT: "http://k8s-dashboard-service:18889"
     OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
     OTEL_SERVICE_NAME: "bank-api-beta"
+  bank_api_mcp:
+    Enframe__ApiSpecSource: ""
+    Enframe__ApiBaseUrl: ""
+    Enframe__Resource: "http://localhost.guanchen.nl:8080/mcp"
+    Enframe__ApiKey: "Lifetime Subscription"
