@@ -47,14 +47,14 @@ workflows:
           - condition: $statusCode == 200
         outputs:
           bank: $response.body
-          etag: $response.headers.etag
+          etag: $response.header.etag
       - stepId: updateBank
         description: Update the bank using the entity tag returned by the get step.
         operationId: UpdateBank
         parameters:
           - name: id
             in: path
-            value: $steps.getBank.outputs.bank.id
+            value: $steps.getBank.outputs.bank#/id
           - name: If-Match
             in: header
             value: $steps.getBank.outputs.etag
@@ -65,7 +65,7 @@ workflows:
         outputs:
           statusCode: $statusCode
     outputs:
-      bankCount: $steps.getAllBanks.outputs.banks.count
-      bankId: $steps.getBank.outputs.bank.id
+      bankCount: $steps.getAllBanks.outputs.banks#/count
+      bankId: $steps.getBank.outputs.bank#/id
       etag: $steps.getBank.outputs.etag
       updateStatusCode: $steps.updateBank.outputs.statusCode
