@@ -297,7 +297,7 @@ Please see the Reddit r/dotnet [post 1](https://www.reddit.com/r/dotnet/comments
 
 - If getting the error `tls: failed to verify certificate: x509: certificate signed by unknown authority` when building a container image, make sure to add the CA of the proxy to `podman`, for example:
 
-  ```powershell
+  ```pwsh
   Get-Content .\.certs\ZscalerRootCA.crt -Raw | podman machine ssh "sudo mkdir -p /etc/pki/ca-trust/source/anchors && cat | sudo tee /etc/pki/ca-trust/source/anchors/ZscalerRootCA.crt > /dev/null && sudo update-ca-trust"
   ```
 

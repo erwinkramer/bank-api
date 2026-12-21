@@ -1,4 +1,5 @@
 arazzo: 1.1.0 # 1.1.0 exists, but spectral only validates if the version is set to 1.0.0 at the moment, otherwise it will ignore the ruleset.
+$self: https://raw.githubusercontent.com/erwinkramer/bank-api/refs/heads/main/.arazzo/v1.arazzo.yaml
 info:
   title: Bank API workflows
   summary: Workflows for common Bank API operations.
@@ -25,7 +26,7 @@ workflows:
       - stepId: getAllBanks
         description: Retrieve banks and select the first returned bank id.
         operationId: GetAllBanks
-        requestBody:      
+        requestBody:
           contentType: application/json
           payload:
             page: $inputs.page

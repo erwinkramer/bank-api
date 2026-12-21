@@ -12,7 +12,8 @@
 		"microsoft-aspire.aspire-vscode",
 		"ms-ossdata.vscode-pgsql",
 		"redhat.vscode-xml",
-		"vscode-restclient.restclient"
+		"vscode-restclient.restclient",
+		"connethics.arazzo-vscode"
 	],
 	// List of extensions recommended by VS Code that should not be recommended for users of this workspace.
 	"unwantedRecommendations": [
