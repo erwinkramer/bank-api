@@ -5,8 +5,7 @@ public static partial class ApiMapper
         var bankItems = app.MapGroup("/banks")
             .WithTags("Supervisory")
             .RequireRateLimiting("fixed")
-            .RequireAuthorization("bank_subscription")
-            .RequireCors("generic");
+            .RequireAuthorization("bank_subscription");
 
         bankItems.MapMethods("/", ["QUERY"], BankOperation.GetAllBanks)
             .WithName("GetAllBanks").WithSummary("Get all banks")

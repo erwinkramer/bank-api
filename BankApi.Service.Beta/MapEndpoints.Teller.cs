@@ -5,8 +5,7 @@ public static partial class ApiMapper
         var tellerItems = app.MapGroup("/teller")
             .WithTags("Administrative")
             .RequireRateLimiting("fixed")
-            .RequireAuthorization("bank_god")
-            .RequireCors("generic");
+            .RequireAuthorization("bank_god");
 
         tellerItems.MapGet("/", TellerOperation.GetBankTeller)
             .WithName("GetBankTeller").WithSummary("Get bank teller")

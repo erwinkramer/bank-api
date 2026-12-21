@@ -35,10 +35,10 @@ app.UseMiddleware<JwsResponseSigningMiddleware>(pqKey);
 app.UseMiddleware<ApiVersionHeaderMiddleware>();
 app.UseExceptionHandler();
 app.UsePathBase(new($"/v{GlobalConfiguration.ApiMajorVersion}")); // Useful when versioning routing happens in an API Management system
+app.UseCors("generic"); // before rate limiting/authorization, so 429/401 and preflight OPTIONS all carry CORS headers
+app.UseRateLimiter();
 app.UseAuthorization(); // explicitly register because we use path base
 app.UseMiddleware<EntraIdTokenReuseMiddleware>(); // Needs to be at least after authorization
-app.UseRateLimiter();
-app.UseCors();
 
 app.MapOpenApi("/openapi/{documentName}.json");
 app.AddOpenApiScalarReference();
