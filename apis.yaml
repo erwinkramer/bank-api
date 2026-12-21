@@ -2,15 +2,20 @@ aid: erwinkramer:bank-api
 name: Bank API
 description: The Bank API is a design reference project suitable to bootstrap development for a compliant and modern API.
 url: https://raw.githubusercontent.com/erwinkramer/bank-api/refs/heads/main/apis.yaml
-created: 2026-07-24
+created: 2026-12-21
 modified: 2026-11-07
 type: Index
 kind: opensource
 position: Producing
-rating: A
-visibility: Public
 access: 3rd-Party
-specificationVersion: "0.25"
+accessModel:
+  pricing: free
+  public: false
+  onboarding: approval
+deliveryModel:
+  model: self-hosted
+  open_source: true
+specificationVersion: "0.26"
 tags:
   - Banking
   - Compliancy
