@@ -209,7 +209,7 @@ podman build -t bank-api-s3proxy:v1 ./Sidecar.S3Proxy
 podman run --pod bank-api-pod --env-file .env bank-api-s3proxy:v1
 ```
 
-Start the [Stable](/BankApi.Service.Stable/) version of the API as an [Alpine with Composite ready-to-run image](https://github.com/dotnet/dotnet-docker/tree/main/samples/aspnetapp#supported-linux-distros:~:text=Alpine%20with%20Composite%20ready%2Dto%2Drun%20image) with [ready-to-run format](./BankApi.Service.Stable/Properties/PublishProfiles/AlpineContainer.pubxml):
+Start the [Stable](/BankApi.Service.Stable/) version of the API as an [Alpine with Composite ready-to-run image](https://github.com/dotnet/dotnet-docker/tree/main/samples/AspNetCoreRazorApp#supported-linux-distros:~:text=Alpine%20with%20Composite%20ready%2Dto%2Drun%20image) with [ready-to-run format](./BankApi.Service.Stable/Properties/PublishProfiles/AlpineContainer.pubxml):
 
 ```bash
 podman build -t bank-api:v1 .
